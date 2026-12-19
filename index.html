@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Study Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+         <h1>Smart Study Planner</h1>
+    <p>Organize your learning, achieve your goals!</p>
+    <button id="themeBtn">🌙 Dark Mode</button>
+    </header>
+    <main>
+        <section class="dashboard">
+            <h2>Dashboard</h2>
+            <div class="stats">
+                <div class="card">
+                    <h3>Total Tasks</h3>
+                    <p id="totalTasks">0</p>
+                </div>
+                <div class="card">
+                    <h3>Completed</h3>
+                    <p id="completedTasks">0</p>
+                </div>
+                <div class="card">
+                    <h3>Pending</h3>
+                    <p id="pendingTasks">0</p>
+                </div>
+            </div>
+        </section>
+        <section class="task-section">
+            <h2>Add Study Task</h2>
+            <form id="taskForm">
+                <input type="text" id="taskName"
+                    placeholder="Enter task name" required>
+                <input type="text" id="subject"
+                    placeholder="Enter subject" required>
+                <input type="date" id="deadline" required>
+                <select id="priority">
+                    <option value="Low">Low Priority</option>
+                    <option value="Medium">Medium Priority</option>
+                    <option value="High">High Priority</option>
+                </select>
+                <button type="submit">Add Task</button>
+            </form>
+        </section>
+        <section class="task-list">
+            <h2>My Study Tasks</h2>
+            <div id="tasksContainer"></div>
+        </section>
+
+<!-- Timer -->
+<section class="pomodoro-section">
+    <h2>Study Timer</h2>
+    <div class="timer-box">
+        <h3 id="timerMode">Study Time</h3>
+        <div id="timer">25:00</div>
+        <div class="timer-buttons">
+            <button id="startBtn">Start</button>
+            <button id="pauseBtn">Pause</button>
+            <button id="resetBtn">Reset</button>
+        </div>
+        <p>Focus on your studies and take breaks!</p>
+    </div>
+</section>
+
+<!-- Study Progress Tracker -->
+<section class="progress-section">
+    <h2>Study Progress Tracker</h2>
+    <div class="progress-cards">
+        <div class="card">
+            <h3>Today's Completed</h3>
+            <p id="todayCompleted">0</p>
+        </div>
+        <div class="card">
+            <h3>Today's Pending</h3>
+            <p id="todayPending">0</p>
+        </div>
+        <div class="card">
+            <h3>Weekly Completed</h3>
+            <p id="weeklyCompleted">0</p>
+        </div>
+    </div>
+    <h3>Overall Progress</h3>
+    <div class="progress-bar">
+        <div id="progressFill"></div>
+    </div>
+    <p id="progressText">0% Completed</p>
+</section>
+<!-- Study Streak Tracker -->
+<section class="streak-section">
+    <h2>Daily Study Streak 🔥</h2>
+    <div class="streak-box">
+        <h3 id="streakCount">0 Days</h3>
+        <p>Keep studying every day to maintain your streak!</p>
+        <p id="streakMessage">Start your study journey today!</p>
+    </div>
+</section>
+
+<!-- Study Reminder -->
+<section class="reminder-section">
+
+    <h2>Study Reminders 🔔</h2>
+
+    <p>Set a reminder for your next study session.</p>
+
+    <div class="reminder-box">
+
+        <input type="datetime-local" id="reminderTime">
+
+        <button id="setReminderBtn">
+            Set Reminder
+        </button>
+
+        <button id="cancelReminderBtn">
+            Cancel Reminder
+        </button>
+
+    </div>
+
+    <p id="reminderStatus"></p>
+
+</section>
+
+<!-- Weekly Productivity Chart -->
+<section class="chart-section">
+    <h2>Weekly Productivity 📊</h2>
+    <p>Track your completed study tasks throughout the week.</p>
+    <div class="chart-container">
+        <canvas id="weeklyChart"></canvas>
+    </div>
+</section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
